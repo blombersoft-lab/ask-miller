@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Ask Miller · Семь примеров</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#212039;--muted:#626174;--violet:#5a42cf;--line:#e6e4ec}
+body{margin:0;color:var(--ink);background:#f7f6f3;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(1120px,93%);margin:auto}
+header,footer,.row,.brand,button,#copy,.step,.tip{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between}
+header{padding:24px 0;border-bottom:1px solid #dedde2}
+.brand{font-size:24px;font-weight:720;letter-spacing:-1px;gap:12px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.brand svg{height:39px;width:39px;stroke:#fff;background:var(--violet);border-radius:13px;padding:5px}
+.demo{display:flex;align-items:center;gap:8px;color:#565269;font-size:13px;font-weight:550}
+.demo:before{content:"";width:8px;height:8px;background:#42ad84;border-radius:50%}
+.layout{display:grid;grid-template-columns:30% 1fr;gap:4.5%;margin:36px 0 24px}
+h1,h2,p,ol{margin:0}
+h1,h2{line-height:1.12;letter-spacing:-.043em;font-size:clamp(28px,2.6vw,36px);font-weight:690;text-wrap:balance}
+aside>p{color:var(--muted);max-width:31ch;margin:12px 0 24px}
+button,select{cursor:pointer;font:inherit;color:inherit;transition:background .15s;border:none}
+:focus-visible{outline:3px solid #ed934c;outline-offset:3px}
+nav button{background:transparent;width:100%;text-align:left;gap:13px;padding:15px 13px;font-size:15px;font-weight:550;border-radius:13px;margin:3px 0}
+nav svg{color:#706e86}
+nav button:hover{background:#eeedf1}
+nav [aria-pressed=true],nav [aria-pressed=true]:hover{background:#e8e4ff;color:#4f34c6}
+nav [aria-pressed=true] svg{color:inherit}
+nav button:after{content:"";margin-left:auto;flex:none;width:7px;height:7px;transform:rotate(45deg);border:solid currentColor;border-width:1.7px 1.7px 0 0;opacity:0}
+nav button[aria-pressed=true]:after{opacity:1}
+select{display:none}
+article{align-self:start;min-width:0;border-radius:24px;background:white;border:1px solid var(--line);box-shadow:0 10px 32px #21193906,0 2px 6px #21193904;overflow:hidden}
+#route{padding:26px 32px 22px}
+.tag{color:var(--violet);font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;margin-bottom:10px}
+.tag span{color:var(--muted);font-weight:500;letter-spacing:0;text-transform:none;font-size:13px}
+ol{list-style:none;padding:0;margin:24px 0 20px}
+.step{position:relative;gap:15px;align-items:flex-start}
+.step:not(:last-child){padding-bottom:19px}
+.step:not(:last-child):before{content:"";position:absolute;left:16px;top:31px;height:calc(100% - 29px);border-left:2px dashed #ded9f7}
+.num{flex:none;display:grid;place-items:center;background:#f0edff;color:var(--violet);font-size:15px;font-weight:660;width:34px;height:34px;border-radius:50%}
+.step:first-child .num{background:var(--violet);color:white}
+.step>div{padding-top:2px}
+a{color:var(--ink);text-decoration:none;font-size:18px;font-weight:650;letter-spacing:-.02em}
+a:hover{text-decoration:underline;text-underline-offset:4px;color:var(--violet)}
+a svg{color:var(--violet);height:17px;width:17px;vertical-align:-2px;margin-left:4px}
+small{display:inline-block;font-size:12px;background:#f3f2f6;color:#625e72;padding:2px 8px;border-radius:7px;vertical-align:2px;margin-left:7px}
+.step p{font-size:15px;color:#535165;margin-top:3px}
+.tip{font-size:14px;align-items:flex-start;gap:10px;background:#fff6e3;border-radius:12px;padding:13px 15px;color:#664924}
+.tip svg{color:#94621b;width:18px}
+code{font: .92em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.chat{background:#292444;color:white;padding:21px 32px 24px}
+.chat .row{gap:10px;font-size:16px;font-weight:620}
+#copy{border:0;background:#d5ffc0;padding:10px 15px;gap:7px;border-radius:10px;color:#233c23;font-size:14px;font-weight:650}
+#copy:hover{background:#c2f6a7}
+#copy svg{width:17px;height:17px}
+#prompt{margin-top:12px;color:#eeeafa;font-size:15px;user-select:all;cursor:text}
+#prompt code{color:#d5ffc0}
+#feedback{font-size:14px;color:#d5ffc0}
+footer{padding:0 0 24px;gap:8px 20px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+@media(max-width:950px){
+.layout{grid-template-columns:31% 1fr;gap:3%}
+nav button{font-size:14px;padding:13px 10px;gap:9px}
+#route,.chat{padding:22px}
+}
+@media(max-width:760px){
+main{width:min(94%,600px)}
+.layout{display:block;margin:20px auto}
+header{padding:15px 3px}.brand{font-size:21px;gap:8px}.brand svg{width:33px;height:33px}
+.demo{font-size:12px}.demo span,nav{display:none}.demo{text-transform:capitalize}
+aside{padding:0 4px}aside>p{max-width:none;font-size:14px;margin:6px 0 13px}
+select{display:block;width:100%;border-radius:12px;background:#e8e4ff;color:#482ec1;padding:13px 9px;margin-bottom:16px;font-weight:600}
+h1{font-size:26px}h2{font-size:25px}article{border-radius:18px}
+#route,.chat{padding:18px 15px}.step{gap:10px}
+.step p{font-size:14px}.step>div{padding:0}.num{width:27px;height:27px;font-size:13px}
+.step:not(:last-child):before{left:13px;top:26px}
+a{font-size:16px}ol{margin:17px 0}.chat .row{font-size:15px}#copy{padding:10px;flex:none}
+footer{display:block;padding:0 4px 20px}footer span{display:block;margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="7" cy="21" r="2.7"/><path d="M10 21h9a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h13m-4-4 4 4-4 4"/></svg>Ask Miller</div>
+<div class="demo"><span>Интерактивное</span> демо</div>
+</header>
+<section class="layout">
+<aside>
+<h1>С чего начать?</h1>
+<p>Выбери пример запроса. Узнай, какой материал клуба открыть и что подготовить.</p>
+<nav aria-label="Примеры запросов"></nav>
+<select aria-label="Пример запроса"></select>
+</aside>
+<article>
+<div id="route" aria-live="polite"></div>
+<div class="chat">
+<div class="row"><span>Запрос для нового чата</span>
+<button id="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4q-2 0-2-2V5q0-3 3-3h9q2 0 2 2v1"/></svg><span>Скопировать</span></button></div>
+<p id="prompt"></p><p id="feedback" role="status"></p>
+</div>
+</article>
+</section>
+<footer><span>Источник — каталог и записи Viralex Club на 15.12.2026</span><span>Для перехода по ссылкам нужен интернет, для клубных материалов — доступ в клуб.</span></footer>
+</main>
+<script>
+const shoot=[11,'Ролик с аватаром','Передай сценарий и материалы для вставок. Выбери двойника или приложи видео с телефона со звуком. Получишь ролик с субтитрами на проверку.','По желанию'];
+const data=[
+['Хочу контент-завод','От зрителя до первого ролика','M2 5h20v14H2zM10 9l5 3-5 3z',[
+['video/8','Контент-завод и Viralex агент','В записи от 3 декабря 2026 года перейди к 16:11. Составь портрет зрителя. Опиши его задачу и то, чем ты можешь ему помочь.','Видео · 16:11'],
+[9,'Что снять сегодня?','Передай портрет зрителя, описание продукта и подборку роликов. Агент выберет идею и уже на этом шаге даст текст для съёмки.'],
+shoot],
+'Со своей подборкой нет расходов на поиск. Для монтажа нужен Viralex Agent. Двойник требует оплаты HeyGen и ElevenLabs. Для съёмки на телефон эти сервисы не нужны.',
+'Хочу контент-завод. С чего начать, если темы пока нет? Дай ссылку и минуту в записи, помоги составить портрет зрителя и выбери агента для первого текста. Хочу снять на телефон без платного поиска.'],
+['Есть ролик для примера','Свой сценарий по образцу','M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',[
+[3,'Сценарий по залетевшему ролику','Дай текст или пересказ ролика и 3–5 своих постов. Агент предложит начало, реплики и план кадров на 30–55 секунд.'],
+[10,'Хьюманизатор','Если фразы звучат неестественно, передай черновик, обязательные факты и примеры своей речи. Прочитай исправленный текст вслух.','При необходимости']],
+'Оба агента доступны по подписке клуба без доплаты за обработку. Нужна своя ИИ-программа. Для редактора нужен Python 3.10 или новее.',
+'Есть удачный ролик и три моих поста. Как превратить пересказ в короткий сценарий в моём стиле? Дай ссылку на нужного агента и подскажи, когда пригодится редактор.'],
+['Сценарий уже готов','От текста к монтажу','M2 6h13v12H2zM15 10l7-4v12l-7-4z',[
+shoot.slice(0,3)],
+'Для монтажа нужны Viralex Agent, ИИ-программа и инструменты обработки видео. С телефона можно обойтись без HeyGen и ElevenLabs. Для двойника заранее проверь оба тарифа.',
+'У меня есть сценарий и скриншоты. Как собрать вертикальный ролик с субтитрами? Дай ссылку на агента и сравни съёмку на телефон с платным аватаром. Ничего не запускай.'],
+['Хочу писать в Дзен','Первая статья на проверку','M5 3h14v18H5zM9 8h6M9 12h6M9 16h3',[
+[4,'Автор Дзена','Подготовь 3–10 своих текстов, опиши читателя и темы канала. Войди в Дзен самостоятельно. Запроси пробный черновик и проверь факты до выпуска.']],
+'Нужны подписка клуба, ИИ-программа и Python 3.9 или новее. Поиск через Apify необязателен и может стоить около $1 за запуск.',
+'Хочу попробовать «Автора Дзена». Что подготовить для первой статьи своим голосом? Дай ссылку и объясни, как остановиться на черновике без публикации и платного поиска.'],
+['Хочу описать идею голосом','От голосовой заметки к прототипу','M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6',[
+[6,'Easy Vibe','После подключения вызови <code>$easy-vibe</code>. Скажи, для кого приложение и что в нём нужно сделать за один проход. Начни с проверки идеи и плана первой версии.']],
+'Навык входит в подписку клуба. Понадобится ИИ-программа. Согласуй расходы, удаление данных и отправку материалов отдельно.',
+'Хочу надиктовать идею приложения для записи клиентов. Какой навык выбрать для работы голосом? Покажи ссылку, команду и пример первого запроса без установки и запуска.'],
+['В проекте беспорядок','Ревизия существующего проекта','M2 6h8l2 3h10v11H2zM7 14l3 3 6-6',[
+[7,'Vibe Project','Вызови <code>$vibe-project</code> в папке проекта после подключения навыка. Перечисли, что важно сохранить. Начни с копии, описи файлов и списка конфликтов в правилах.']],
+'Навык входит в подписку клуба. Используй свою ИИ-программу. Проверь резервную копию перед изменениями, спорные файлы оставь до согласования.',
+'В существующем проекте противоречат друг другу AGENTS.md и CLAUDE.md. Какой навык поможет? Дай ссылку и команду для начала ревизии без удаления и изменения файлов.'],
+['Хочу начать бесплатно','Первые шаги в разработке','M12 6Q6 3 2 5v15q4-2 10 1 6-3 10-1V5q-4-2-10 1v15',[
+[8,'10 промптов для вайбкодинга','Открой подборку и начни с исследования идеи. Опиши будущего пользователя и один сценарий. Если навык подключён, вызови <code>$vibecoding-10-prompts</code>.']],
+'Подборка бесплатна для всех. У ИИ-программы и хостинга могут быть свои тарифы.',
+'Хочу бесплатно разобраться, как начать разработку приложения с ИИ. Найди открытую подборку, дай ссылку и команду. С какого запроса начать проверку идеи?']
+];
+const el=q=>document.querySelector(q);
+const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
+const select=el('select'),nav=el('nav'),copy=el('#copy');
+data.forEach(([label,,path],i)=>{
+ const btn=document.createElement('button');
+ btn.innerHTML=icon(path)+label;
+ btn.onclick=()=>show(i);
+ nav.append(btn);
+ select.add(new Option(label,i));
+});
+select.onchange=()=>show(select.selectedIndex);
+let timer,version=0;
+function reset(){
+ clearTimeout(timer);
+ el('#feedback').textContent='';
+ copy.lastElementChild.textContent='Скопировать';
+}
+function show(index){
+ version++;
+ reset();
+ select.selectedIndex=index;
+ Array.from(nav.children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===index)));
+ const [,title,,steps,tip,ask]=data[index];
+ el('#route').innerHTML='<div class="tag row">Маршрут<span>Пример 0'+(index+1)+' / 07</span></div><h2>'+title+'</h2><ol>'+
+ steps.map(([id,name,body,label],i)=>'<li class="step"><span class="num">'+(i+1)+'</span><div><a target="_blank" rel="noopener noreferrer" href="https://viralex.club/club/#'+(typeof id==='number'?'catalog/'+id:id)+'">'+name+icon('M6 18 18 6M6 6h12v12')+'</a>'+(label?'<small>'+label+'</small>':'')+'<p>'+body+'</p></div></li>').join('')+
+ '</ol><div class="tip">'+icon('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5M12 7v.1')+'<p>'+tip+'</p></div>';
+ el('#prompt').innerHTML='<code>$ask-miller</code> '+ask;
+}
+copy.onclick=async()=>{
+ reset();
+ const v=version;
+ let done=false;
+ try{await navigator.clipboard.writeText(el('#prompt').textContent);done=true}
+ catch{
+ if(version!==v)return;
+ const selection=getSelection();
+ selection.selectAllChildren(el('#prompt'));
+ try{done=document.execCommand('copy')}catch{}
+ if(done)selection.removeAllRanges();
+ }
+ if(version!==v)return;
+ if(done){copy.lastElementChild.textContent='Скопировано';timer=setTimeout(reset,2400)}
+ else el('#feedback').textContent='Текст выделен. Выбери «Копировать» в меню устройства.';
+};
+show(0);
+</script>
+</body></html>

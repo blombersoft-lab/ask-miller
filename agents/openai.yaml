@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ask Miller"
+  short_description: "Найти скилл, агента или эфир Viralex по своей задаче"
+  default_prompt: "Подбери через $ask-miller первый шаг для моей задачи и дай ссылку и готовый запрос."
